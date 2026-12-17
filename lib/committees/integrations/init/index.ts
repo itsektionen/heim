@@ -13,8 +13,15 @@ const initIntegration: CommitteeIntegration = {
 
   listProtocols: async () => {
     try {
-      const response = await fetch(`${env.INIT_BASE_URL}/documents.json`);
+      const url = `${env.INIT_BASE_URL}/documents.json`;
+      const response = await fetch(url);
+      if (!response.ok) {
+        throw new Error(`${url} responded with ${response.status}`);
+      }
       const data: InitDocuments = await response.json();
+      if (!Array.isArray(data.protocols)) {
+        throw new Error(`${url} returned no "protocols" array`);
+      }
 
       const datedProtocols: Protocol[] = [];
       for (const initProtocol of data.protocols) {
