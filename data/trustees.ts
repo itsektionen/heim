@@ -391,10 +391,9 @@ export const committeeTrustees: Trustee[] = [
     image: "/assets/img/trustees/JulleJuliussonKeuschnig.webp",
   },
   {
-    name: "Albin Durfors",
+    name: "Vakant",
     role: "Move Coordinator",
     mail: "flytt@kth.it",
-    image: "/assets/img/trustees/AlbinDurfors.webp",
   },
   {
     name: "Dante Julio Cosentino",
